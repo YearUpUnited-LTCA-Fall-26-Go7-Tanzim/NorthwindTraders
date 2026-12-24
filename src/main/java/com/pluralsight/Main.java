@@ -16,28 +16,9 @@ public class Main {
         dataSource.setUsername("root");
         dataSource.setPassword(System.getenv("DB_PASSWORD"));
 
-        String sql = "SELECT ProductName, UnitPrice, ProductID, UnitsInStock FROM products";
-
-        try (Connection connection = dataSource.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
-            ResultSet results = statement.executeQuery()) {
-            while (results.next()) {
-                String name = results.getString("ProductName");
-                BigDecimal price = results.getBigDecimal("Unitprice");
-                int productID = results.getInt("ProductID");
-                int stock = results.getInt("UnitsInStock");
-                System.out.println("Product ID: " + productID);
-                System.out.println("Name: " + name);
-                System.out.printf("Price:  $%.2f%n", price);
-                System.out.println("Stock: " + stock);
-                System.out.println("----------------------------");
-                
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
+        DataManager dataManager = new DataManager(dataSource);
+        UserInterface ui = new UserInterface(dataManager);
+        ui.display();
 
     }
 }
