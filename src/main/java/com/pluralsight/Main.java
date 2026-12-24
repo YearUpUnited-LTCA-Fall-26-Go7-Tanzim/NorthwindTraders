@@ -16,7 +16,7 @@ public class Main {
         dataSource.setUsername("root");
         dataSource.setPassword(System.getenv("DB_PASSWORD"));
 
-        String sql = "SELECT ProductName, UnitPrice FROM products";
+        String sql = "SELECT ProductName, UnitPrice, ProductID, UnitsInStock FROM products";
 
         try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql);
@@ -24,7 +24,14 @@ public class Main {
             while (results.next()) {
                 String name = results.getString("ProductName");
                 BigDecimal price = results.getBigDecimal("Unitprice");
-                System.out.printf("%s: $%.2f%n", name, price);
+                int productID = results.getInt("ProductID");
+                int stock = results.getInt("UnitsInStock");
+                System.out.println("Product ID: " + productID);
+                System.out.println("Name: " + name);
+                System.out.printf("Price:  $%.2f%n", price);
+                System.out.println("Stock: " + stock);
+                System.out.println("----------------------------");
+                
             }
 
         } catch (SQLException e) {
