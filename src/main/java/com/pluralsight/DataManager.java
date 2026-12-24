@@ -67,4 +67,53 @@ public class DataManager {
         }
     }
 
+    public void displayCategories() {
+        String sql = "SELECT CategoryName, CategoryID FROM categories ORDER BY CategoryID";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                String categoryName = results.getString("CategoryName");
+                int categoryID = results.getInt("CategoryID");
+                System.out.println("CategoryName: " + categoryName);
+                System.out.println("CategoryID: " + categoryID);
+                System.out.println("-------------------------------");
+
+
+
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void displayProductsByCategory(int categoryID) {
+        String sql = "SELECT ProductID, ProductName, UnitPrice, UnitsInStock FROM products WHERE CategoryID = ?";
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, categoryID);
+
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    int productID = results.getInt("ProductID");
+                    String productName = results.getString("ProductName");
+                    BigDecimal unitPrice = results.getBigDecimal("UnitPrice");
+                    int unitsInStock = results.getInt("UnitsInStock");
+                    System.out.println("ProductID: " + productID);
+                    System.out.println("ProductName: " + productName);
+                    System.out.printf("UnitPrice:  $%.2f%n", unitPrice);
+                    System.out.println("UnitsInStock: " + unitsInStock);
+                    System.out.println("----------------------------------");
+
+                }
+
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
